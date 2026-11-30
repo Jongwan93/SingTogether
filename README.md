@@ -75,29 +75,33 @@ For images and PDFs the app first has to find the notes and read the chords, whi
 |---|---|---|
 | `.txt` `.cho` `.chordpro` `.crd` (chord sheets) | chord lines above lyrics, inline `[G]` chords, runs like `Bb9-Dm7-Eb-F`; spelling follows the new key (E major's `B/D#` becomes `C#/E#` in F♯) | exact |
 | `.musicxml` `.xml` `.mxl` | every note, key signature, accidentals, chord symbols | exact (verified against music21 on 212 files) |
-| `.png` `.jpg` `.webp` `.pdf` with staff notation | noteheads, key signature, accidentals and chord symbols moved on the original picture, everything else untouched | chords 100% with an AI reader on 13 test scores; notes depend on image quality |
-| `.png` `.jpg` `.webp` `.pdf` chord charts (chords + lyrics only) | chords rewritten in place on the original image | 97–100% with an AI reader, 80–96% without |
+| `.png` `.jpg` `.webp` `.pdf` with staff notation | noteheads, key signature, accidentals and chord symbols moved on the original picture, everything else untouched | chords on 13 test scores: 100% with Claude, 98.7% with Apple Intelligence, 68% with Apple Vision alone; notes depend on image quality |
+| `.png` `.jpg` `.webp` `.pdf` chord charts (chords + lyrics only) | chords rewritten in place on the original image | 100% with Apple Intelligence on 4 test charts, 97–100% with Claude, 84–100% with Apple Vision alone |
 
 Nothing to try it on? [`samples/`](samples/) has three public-domain hymns as clean score images: Amazing Grace, Silent Night and Holy, Holy, Holy. Drop one on the ring.
 
 ## AI reader for chords and lyrics
 
-Image scores need an AI command-line tool, signed in with your own account. Notes are found on your Mac; the AI reads the chords (and the lyrics of chord charts). Use one of:
+Notes are found on your Mac. The chords (and the lyrics of chord charts) are read by an AI. Use one of:
 
+- **Apple Intelligence:** built into macOS 27 and later. Free, no account, and the score never leaves your Mac. Turn it on in
+  **System Settings → Apple Intelligence & Siri**; macOS then downloads its model in the background, which can take a while.
+  It reads the chords of staff scores (98.7% on the 13 test scores; about 25 seconds more per page than Claude). For chord charts, Apple Vision reads the page and Apple Intelligence reads the single chord letters it misses (100% on 4 test charts).
 - **Claude:** [Claude Code](https://claude.com/claude-code) (`claude`), signed in with a Claude account.
 - **ChatGPT:** OpenAI [Codex CLI](https://developers.openai.com/codex/cli) (`codex`), signed in with a ChatGPT account.
 - **Gemini:** Google [Antigravity CLI](https://antigravity.google/product/antigravity-cli) (`agy`), signed in with a Google account.
 
 You do not have to install anything yourself. When the app starts it asks *Which AI should read your scores?* with a button for each.
-If the one you pick is not on your Mac, the app downloads it from its maker (a minute or two). Then the sign-in page opens
+If you pick Apple Intelligence and it is not ready, the app says why and opens System Settings for you.
+If you pick Claude, ChatGPT or Gemini and it is not on your Mac, the app downloads it from its maker (a minute or two). Then the sign-in page opens
 in your browser and you sign in with your own account. No Terminal is needed. If the page shows a code instead, paste it into
 the small SingTogether window. Gemini's sign-in page waits one minute; if it expires, click **Try Again**.
 The app notices when you are signed in. Until then it uses Apple Vision alone.
 Change the choice later with **Reading with … — Change…** in the ♪ menu or in Settings.
 If the AI answers with something that does not match the image (a different song, made-up chords), the answer is discarded and Apple Vision is used for that score.
 
-**Privacy:** with an AI reader, the score image is sent to that service (Anthropic, OpenAI or Google) under your own account.
-With **Apple Vision only**, nothing leaves your Mac except a once-a-day version check, which you can turn off in Settings.
+**Privacy:** with Claude, ChatGPT or Gemini, the score image is sent to that service (Anthropic, OpenAI or Google) under your own account.
+With **Apple Intelligence** or **Apple Vision only**, nothing leaves your Mac except a once-a-day version check, which you can turn off in Settings.
 
 ## Settings
 
@@ -108,7 +112,7 @@ With **Apple Vision only**, nothing leaves your Mac except a once-a-day version 
 - **Open the review window after reading an image score**, and **play a sound** when a file is created.
 - **Check for updates when the app starts.**
 - **Transposing:** when the new key can be written both ways (F♯ or G♭), follow the original (a ♯ score gets F♯, a ♭ score gets G♭), always sharps, or always flats. And whether the result of an image score is checked against the original and fixed.
-- **Reading image scores:** Claude, ChatGPT, Gemini, or Apple Vision only (see [AI reader](#ai-reader-for-chords-and-lyrics)), with the sign-in status and a **Check sign-in** button.
+- **Reading image scores:** Apple Intelligence, Claude, ChatGPT, Gemini, or Apple Vision only (see [AI reader](#ai-reader-for-chords-and-lyrics)), with the sign-in status and a **Check sign-in** button.
 - **Recognition cache:** how much space the remembered AI readings and chord charts take, and a button to clear it.
 
 ## License
