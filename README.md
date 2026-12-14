@@ -75,25 +75,26 @@ For images and PDFs the app first has to find the notes and read the chords, whi
 |---|---|---|
 | `.txt` `.cho` `.chordpro` `.crd` (chord sheets) | chord lines above lyrics, inline `[G]` chords, runs like `Bb9-Dm7-Eb-F`; spelling follows the new key (E major's `B/D#` becomes `C#/E#` in F♯) | exact |
 | `.musicxml` `.xml` `.mxl` | every note, key signature, accidentals, chord symbols | exact (verified against music21 on 212 files) |
-| `.png` `.jpg` `.webp` `.pdf` with staff notation | noteheads, key signature, accidentals and chord symbols moved on the original picture, everything else untouched | chords on 13 test scores: 98.7% with Apple Intelligence, 68% with Apple Vision alone; notes depend on image quality |
-| `.png` `.jpg` `.webp` `.pdf` chord charts (chords + lyrics only) | chords rewritten in place on the original image | 100% with Apple Intelligence on 4 test charts, 84–100% with Apple Vision alone |
+| `.png` `.jpg` `.webp` `.pdf` with staff notation | noteheads, key signature, accidentals and chord symbols moved on the original picture, everything else untouched | chords on 13 test scores: 98.7% with Apple Intelligence, 97.7% with the built-in reader; notes depend on image quality |
+| `.png` `.jpg` `.webp` `.pdf` chord charts (chords + lyrics only) | chords rewritten in place on the original image | 100% with Apple Intelligence on 4 test charts, 84–100% without it |
 
 Nothing to try it on? [`samples/`](samples/) has three public-domain hymns as clean score images: Amazing Grace, Silent Night and Holy, Holy, Holy. Drop one on the ring.
 
 ## Reading chords in image scores
 
-Everything happens on your Mac. Notes are found by the app itself; the chords (and the lyrics of chord charts) are read by
-**Apple Intelligence**, which is built into macOS 27 and later. It is free, needs no account, and the score never leaves your Mac.
+Everything happens on your Mac: no account, no subscription, and the score never leaves your Mac. Notes are found by the app
+itself. Chords are read in one of two ways:
 
-Turn it on in **System Settings → Apple Intelligence & Siri**; macOS then downloads its model in the background, which can take a while.
-When the app starts it asks *How should SingTogether read your scores?* with **Apple Intelligence** and **Apple Vision only**.
-If Apple Intelligence is not ready, the app says why and opens System Settings for you; until then it uses Apple Vision alone.
+- **Built-in reader:** part of the app, no AI, works on macOS 14 and later. It reads the chords of staff scores about as well as
+  Apple Intelligence (97.7% on the 13 test scores). Chord charts are read with Apple Vision alone (84–100% on the 4 test charts).
+- **Apple Intelligence:** built into macOS 27 and later, free. It reads the chords of staff scores (98.7% on the 13 test scores).
+  For chord charts, Apple Vision reads the page and Apple Intelligence reads the single chord letters it misses (100% on 4 test charts).
+
+To use Apple Intelligence, turn it on in **System Settings → Apple Intelligence & Siri**; macOS then downloads its model in the
+background, which can take a while.
+When the app starts it asks *How should SingTogether read your scores?* with **Apple Intelligence** and **Built-in reader**.
+If Apple Intelligence is not ready, the app says why and opens System Settings for you; until then it uses the built-in reader.
 Change the choice later with **Reading with … — Change…** in the ♪ menu or in Settings.
-
-- **Apple Intelligence:** reads the chords of staff scores (98.7% on the 13 test scores). For chord charts, Apple Vision reads the
-  page and Apple Intelligence reads the single chord letters it misses (100% on 4 test charts).
-- **Apple Vision only:** works on macOS 14 and later without Apple Intelligence, but reads fewer chords correctly
-  (68% on the 13 test scores, 84–100% on the 4 test charts).
 
 If a reading does not match the image (a different song, made-up chords), it is discarded and Apple Vision is used for that score.
 
@@ -108,7 +109,7 @@ If a reading does not match the image (a different song, made-up chords), it is 
 - **Open the review window after reading an image score**, and **play a sound** when a file is created.
 - **Check for updates when the app starts.**
 - **Transposing:** when the new key can be written both ways (F♯ or G♭), follow the original (a ♯ score gets F♯, a ♭ score gets G♭), always sharps, or always flats. And whether the result of an image score is checked against the original and fixed.
-- **Reading image scores:** Apple Intelligence or Apple Vision only (see [Reading chords](#reading-chords-in-image-scores)), with whether Apple Intelligence is ready and a **Check** button.
+- **Reading image scores:** Apple Intelligence or the built-in reader (see [Reading chords](#reading-chords-in-image-scores)), with whether Apple Intelligence is ready and a **Check** button.
 - **Recognition cache:** how much space the remembered chord readings and chord charts take, and a button to clear it.
 
 ## License
